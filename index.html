@@ -117,7 +117,9 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px s
 .companion-icon{width:clamp(88px,9vw,128px);height:auto;border-radius:22%;box-shadow:0 14px 36px rgba(45,43,43,0.18)}
 .companion h2{font-size:clamp(28px,3.6vw,52px);max-width:20ch;margin-top:12px}
 .companion p{color:var(--n700);font-size:clamp(15px,1.25vw,18px);font-weight:500;margin-top:14px;max-width:52ch}
-@media (max-width:900px){.companion .inner{grid-template-columns:1fr}.companion-icon{width:96px}}
+.companion .cta{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.companion .cta .btn{justify-content:center}
+@media (max-width:900px){.companion .inner{grid-template-columns:1fr}.companion-icon{width:96px}.companion .cta{flex-direction:row;flex-wrap:wrap;align-items:center}}
 
 footer{border-top:2px solid var(--rule)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:32px}
@@ -257,7 +259,7 @@ footer{border-top:2px solid var(--rule)}
         <li>Changes sync both ways through iCloud</li>
         <li>Parents can manage a profile for each kid</li>
       </ul>
-      <p><a href="/walkupmanager/">Learn about Walkup Manager+ &rarr;</a></p>
+      <p><a href="/walkupmanager/">Learn about Walkup Manager+ &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://apps.apple.com/us/app/walkup-manager/id6841358842">Free on the App Store &rarr;</a></p>
     </div>
     <div class="row-shot shot-phone"><img src="assets/shots/wm-songs.png" alt="Walkup Manager+ showing a player's walkup songs"></div>
   </section>
@@ -336,7 +338,10 @@ footer{border-top:2px solid var(--rule)}
       <h2>Meet Walkup Manager+.</h2>
       <p>Your players pick their own walkup songs and keep their profile up to date on their iPhone. You get every change in Lineup Manager+, ready for game day.</p>
     </div>
-    <a class="btn btn-secondary" href="/walkupmanager/">Learn more</a>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/walkup-manager/id6841358842">Download on the App Store</a>
+      <a class="btn btn-secondary" href="/walkupmanager/">Learn more</a>
+    </div>
   </div>
 </section>
 
