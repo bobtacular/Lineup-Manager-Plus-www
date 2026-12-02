@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walkup Manager+ | Your Walkup Songs &amp; Player Profile for iPhone</title>
+<meta name="description" content="Walkup Manager+ is the free companion to Lineup Manager+. Pick your walkup songs from Apple Music, set exactly where each one starts, and keep your player profile up to date for your coach.">
+<meta name="keywords" content="walkup songs, walk up music, softball, baseball, player profile, Lineup Manager+, coach, iPhone">
+<link rel="icon" type="image/png" href="/walkup/assets/icon/app-icon.png">
+<meta property="og:title" content="Walkup Manager+">
+<meta property="og:description" content="Your walkup songs and player profile, synced to your coach's Lineup Manager+.">
+<meta property="og:image" content="https://lineupmanager.plus/walkup/assets/icon/app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lineupmanager.plus/walkup/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#f3f2f2; --surface:#eae9e9; --ink:#201e1d; --accent:#d8332c;
+  --accent-600:#c42a24; --accent-700:#a11f1a; --plus:#3b82f6;
+  --n300:#d7d3d3; --n600:#7d7979; --n700:#605d5d;
+  --rule:rgba(32,30,29,0.4);
+  --gutter:clamp(20px,4vw,64px);
+  --font:"Archivo",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{color:var(--accent-700);text-decoration:underline}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:rgba(216,51,44,0.3)}
+h1,h2,h3,h4{font-weight:800;line-height:1.06;letter-spacing:-0.03em;text-wrap:pretty}
+
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gutter)}
+.kick{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-0.02em}
+.brand:hover{color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:22%;box-shadow:0 0 0 1px rgba(32,30,29,0.12)}
+.navlinks{display:flex;gap:clamp(16px,2.5vw,34px);align-items:center}
+.navlinks a{color:var(--n700);font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-weight:800;font-size:15px;line-height:1.2;
+  padding:14px 20px;border:2px solid transparent;border-radius:0;cursor:pointer;text-decoration:none}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{background:var(--accent-600);color:var(--bg)}
+.btn-primary:active{background:var(--accent-700)}
+.btn-secondary{border-color:var(--rule);color:var(--ink)}
+.btn-secondary:hover{background:rgba(32,30,29,0.07);color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 0.95fr;gap:clamp(24px,4vw,64px);align-items:start;padding-top:clamp(40px,5vw,80px)}
+.hero h1{font-size:clamp(44px,7.2vw,104px)}
+.hero h1 .plus{color:var(--plus)}
+.hero .lede{font-size:clamp(17px,1.5vw,22px);color:var(--n700);max-width:36ch;margin-top:24px;font-weight:500}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.hero .note{font-size:13px;color:var(--n600);font-weight:500;margin-top:16px}
+.hero-col{display:flex;flex-direction:column;padding-bottom:clamp(40px,6vw,88px)}
+.hero-shot{position:relative;align-self:end}
+.hero-shot img{width:100%;max-width:390px;margin-inline:auto;filter:drop-shadow(0 18px 44px rgba(45,43,43,0.18))}
+
+/* spec strip */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.spec{padding:24px 22px;border-left:2px solid var(--rule)}
+.spec:first-child{border-left:0}
+.spec dt{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--n600);margin-bottom:10px}
+.spec dd{font-size:clamp(18px,1.6vw,24px);font-weight:800;letter-spacing:-0.02em}
+
+/* section heads */
+.section-head{padding-block:clamp(56px,7vw,104px) clamp(28px,3vw,44px)}
+.section-head h2{font-size:clamp(30px,4vw,58px);max-width:22ch;margin-top:16px}
+.section-head p{color:var(--n700);font-size:clamp(16px,1.3vw,19px);max-width:56ch;margin-top:18px;font-weight:500}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--rule);border-left:2px solid var(--rule)}
+.step{padding:clamp(22px,2.4vw,34px);border-right:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.step .num{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-0.04em;color:var(--accent);line-height:1}
+.step h4{font-size:21px;margin-top:18px}
+.step p{color:var(--n700);font-size:15px;font-weight:500;margin-top:10px}
+
+/* feature rows */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px);align-items:center;
+  border-top:2px solid var(--rule);padding-block:clamp(44px,5.5vw,88px)}
+.row-text h3{font-size:clamp(26px,3vw,42px)}
+.row-text p{color:var(--n700);font-size:clamp(15px,1.2vw,18px);margin-top:16px;max-width:44ch;font-weight:500}
+.row-text .kick{margin-bottom:14px;display:block}
+.row-text ul{list-style:none;margin-top:26px;display:flex;flex-direction:column}
+.row-text li{font-size:15px;font-weight:600;padding:11px 0;border-top:2px solid rgba(32,30,29,0.16)}
+.row-shot img{width:100%;filter:drop-shadow(0 16px 40px rgba(45,43,43,0.16))}
+.shot-phone img{max-width:330px;margin-inline:auto}
+.row.flip .row-text{order:2}
+.row.flip .row-shot{order:1}
+.icons{display:flex;gap:18px;margin-top:26px}
+.icons img{width:84px;height:84px;border-radius:22%;box-shadow:0 8px 22px rgba(45,43,43,0.16)}
+.icons figure{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--n700)}
+
+/* privacy band */
+.private{background:var(--ink);color:var(--bg);margin-top:clamp(56px,7vw,104px)}
+.private .inner{padding-block:clamp(48px,6vw,96px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px);align-items:start}
+.private h2{font-size:clamp(30px,4vw,58px);margin-top:14px}
+.private p{color:rgba(243,242,242,0.78);font-size:clamp(15px,1.25vw,18px);font-weight:500;margin-top:16px;max-width:48ch}
+.private ul{list-style:none;display:flex;flex-direction:column}
+.private li{font-size:16px;font-weight:600;padding:14px 0;border-top:2px solid rgba(243,242,242,0.2)}
+.private .kick{color:#ff8a80}
+.private a{color:#fff;text-decoration:underline}
+
+/* coach band */
+.coach{border-bottom:2px solid var(--rule);background:var(--surface)}
+.coach .inner{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,5vw,72px)}
+.coach-icon{width:clamp(88px,9vw,128px);height:auto;box-shadow:0 14px 36px rgba(45,43,43,0.18)}
+.coach h2{font-size:clamp(28px,3.6vw,52px);max-width:22ch;margin-top:12px}
+.coach p{color:var(--n700);font-size:clamp(15px,1.25vw,18px);font-weight:500;margin-top:14px;max-width:52ch}
+
+footer{border-top:2px solid var(--rule)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:32px}
+.foot p{font-size:13px;color:var(--n600);font-weight:500}
+.footlinks{display:flex;gap:24px;flex-wrap:wrap}
+.footlinks a{font-size:13px;font-weight:600;color:var(--n700)}
+.footlinks a:hover{color:var(--accent);text-decoration:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .hero-col{padding-bottom:8px}
+  .hero-shot{max-width:400px;margin-bottom:40px}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  .spec:nth-child(3){border-left:0}
+  .spec:nth-child(-n+2){border-bottom:2px solid var(--rule)}
+  .steps{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:32px}
+  .row.flip .row-text{order:1}
+  .row.flip .row-shot{order:2}
+  .private .inner{grid-template-columns:1fr}
+  .coach .inner{grid-template-columns:1fr}
+  .coach-icon{width:96px}
+}
+@media (max-width:560px){
+  .navlinks a.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/walkup/"><img src="/walkup/assets/icon/app-icon.png" alt="Walkup Manager+ icon">Walkup Manager+</a>
+    <nav class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="/walkup/privacy/">Privacy</a>
+      <a href="/walkup/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <div class="hero-col">
+    <span class="kick">Free · iPhone · Companion to Lineup Manager+</span>
+    <h1>Your song. Your at-bat.</h1>
+    <p class="lede">Pick your walkup songs, set exactly where each one starts, and keep your player profile up to date. Your coach gets every change in Lineup Manager+, ready for game day.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6841358842">Download on the App Store</a>
+      <a class="btn btn-secondary" href="#how">How it works</a>
+    </div>
+    <p class="note">Works with coaches who use <a href="/">Lineup Manager+</a>.</p>
+  </div>
+  <div class="hero-shot"><img src="/walkup/assets/shots/songs.png" alt="Walkup Manager+ showing a player's walkup songs"></div>
+</section>
+
+<div class="wrap">
+  <dl class="specs">
+    <div class="spec"><dt>Price</dt><dd>Free</dd></div>
+    <div class="spec"><dt>Platform</dt><dd>iPhone</dd></div>
+    <div class="spec"><dt>Music</dt><dd>Apple Music</dd></div>
+    <div class="spec"><dt>Your coach uses</dt><dd>Lineup Manager+</dd></div>
+  </dl>
+</div>
+
+<section class="wrap section-head" id="how">
+  <span class="kick">How it works</span>
+  <h2>Three steps to your walkup song.</h2>
+  <p>No accounts and no passwords. Walkup Manager+ connects to your coach through iCloud.</p>
+</section>
+
+<div class="wrap">
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h4>Your coach invites you.</h4><p>In Lineup Manager+, your coach taps Invite on your player profile and sends you a link or shows you a QR code.</p></div>
+    <div class="step"><span class="num">2</span><h4>Join the team.</h4><p>Open the link, or tap Scan Coach's Code in Walkup Manager+. Your profile and walkup songs appear right away.</p></div>
+    <div class="step"><span class="num">3</span><h4>Make it yours.</h4><p>Pick your songs, set where each one starts, and update your photo, number and positions. Your coach sees every change.</p></div>
+  </div>
+</div>
+
+<section class="wrap section-head" id="features">
+  <span class="kick">What it does</span>
+  <h2>Everything your coach needs from you.</h2>
+</section>
+
+<div class="wrap">
+
+  <section class="row">
+    <div class="row-text">
+      <span class="kick">01 / Walkup songs</span>
+      <h3>Pick your walkup songs.</h3>
+      <p>Search Apple Music and add the songs you want to hear when you step up to the plate. Set exactly where each one starts and stops, so the best part plays.</p>
+      <ul>
+        <li>Up to 15 songs</li>
+        <li>Trim each song to the part you want</li>
+        <li>Put them in the order you like</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/songs.png" alt="A player's walkup songs list"></div>
+  </section>
+
+  <section class="row flip">
+    <div class="row-text">
+      <span class="kick">02 / Your profile</span>
+      <h3>Keep your profile up to date.</h3>
+      <p>Your photo, name, nickname and number go straight to your coach's lineup card. So do the positions you like to play and how you throw and bat.</p>
+      <ul>
+        <li>Photo, nickname and number</li>
+        <li>Throws, bats and preferred positions</li>
+        <li>Notes you and your coach can both see</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/profile.png" alt="Player profile with photo, name and nickname"></div>
+  </section>
+
+  <section class="row">
+    <div class="row-text">
+      <span class="kick">03 / Every team</span>
+      <h3>One profile, every team.</h3>
+      <p>Playing on more than one team? Join each coach's team and switch between them at the top of any screen. Use the same songs everywhere, or different ones on each team.</p>
+      <ul>
+        <li>Join as many teams as you play on</li>
+        <li>A different number or nickname per team</li>
+        <li>Leave a team any time in Settings</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/teams.png" alt="Team menu showing two teams"></div>
+  </section>
+
+  <section class="row flip">
+    <div class="row-text">
+      <span class="kick">04 / Games</span>
+      <h3>See every game and score.</h3>
+      <p>Your team's schedule and results come straight from your coach. Open a game for the time, the field and directions.</p>
+      <ul>
+        <li>Opponents, dates and scores</li>
+        <li>Field address with a map</li>
+        <li>Directions in a tap</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/game.png" alt="Game details with score, time and a map of the field"></div>
+  </section>
+
+  <section class="row">
+    <div class="row-text">
+      <span class="kick">05 / For families</span>
+      <h3>One iPhone, the whole family.</h3>
+      <p>Parents can keep a profile for each kid on one iPhone. Walkup Manager+ asks who's up when you open it, and you can switch players any time in Settings.</p>
+      <ul>
+        <li>A profile for each player</li>
+        <li>Each with their own teams and songs</li>
+        <li>Coaches see who manages the profile</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/whosup.png" alt="Who's Up screen with two players to choose from"></div>
+  </section>
+
+  <section class="row flip">
+    <div class="row-text">
+      <span class="kick">06 / Make it yours</span>
+      <h3>Baseball or softball.</h3>
+      <p>Pick the app icon for your sport in Settings. Walkup Manager+ looks right in light or dark mode too.</p>
+      <div class="icons">
+        <figure><img src="/walkup/assets/icon/app-icon.png" alt="Baseball app icon">Baseball</figure>
+        <figure><img src="/walkup/assets/icon/softball-icon.png" alt="Softball app icon">Softball</figure>
+      </div>
+    </div>
+    <div class="row-shot shot-phone"><img src="/walkup/assets/shots/icon.png" alt="Settings with the baseball and softball app icons"></div>
+  </section>
+
+</div>
+
+<section class="private">
+  <div class="wrap inner">
+    <div>
+      <span class="kick">Private by design</span>
+      <h2>Your profile stays between you and your coach.</h2>
+      <p>Walkup Manager+ has no servers of its own. Your profile lives in your coach's iCloud and on your iPhone, shared only with your coach through Apple's iCloud sharing. Read the <a href="/walkup/privacy/">privacy policy</a>.</p>
+    </div>
+    <ul>
+      <li>No ads</li>
+      <li>No tracking or analytics</li>
+      <li>No accounts or passwords</li>
+      <li>Delete your profile any time</li>
+    </ul>
+  </div>
+</section>
+
+<section class="coach">
+  <div class="wrap inner">
+    <img class="coach-icon" src="/assets/icon/app-icon.png" alt="Lineup Manager+ app icon">
+    <div>
+      <span class="kick">For coaches</span>
+      <h2>Coach with Lineup Manager+.</h2>
+      <p>Build lineups inning by inning or let the AI Lineup Assistant draft them, track every game, and play walkup music. Invite your players to Walkup Manager+ from their profiles.</p>
+    </div>
+    <a class="btn btn-secondary" href="/">Visit lineupmanager.plus</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 Bob Morse. All rights reserved. Apple Music is a trademark of Apple Inc.</p>
+    <div class="footlinks">
+      <a href="/">Lineup Manager+</a>
+      <a href="/walkup/privacy/">Privacy Policy</a>
+      <a href="/walkup/support/">Support</a>
+      <a href="mailto:support@lineupmanager.plus">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

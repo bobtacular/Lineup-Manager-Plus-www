@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lineup Manager+ | Softball &amp; Baseball Lineup Manager for iPhone &amp; iPad</title>
-<meta name="description" content="The ultimate lineup management app for softball and baseball coaches. Build lineups, track games, manage rosters, and play walkup music — all from your iPhone or iPad.">
-<meta name="keywords" content="softball, baseball, lineup manager, coaching app, iPadOS, iOS, iPad, iPhone, roster management, walkup music">
+<meta name="description" content="The ultimate lineup management app for softball and baseball coaches. Build lineups or let the AI Lineup Assistant draft them, track games, manage rosters, and play walkup music — all from your iPhone or iPad. Players keep their own songs up to date with the free Walkup Manager+ app.">
+<meta name="keywords" content="softball, baseball, lineup manager, coaching app, AI lineup, walkup music, Walkup Manager+, iPadOS, iOS, iPad, iPhone, roster management">
 <link rel="icon" type="image/png" href="assets/icon/app-icon.png">
 <meta property="og:title" content="Lineup Manager+">
 <meta property="og:description" content="The ultimate lineup management app for softball and baseball coaches.">
@@ -111,6 +111,14 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px s
 .poster .btn-invert{background:var(--bg);color:var(--ink);margin-top:36px}
 .poster .btn-invert:hover{background:#fff;color:var(--ink)}
 
+/* Walkup Manager+ companion band */
+.companion{border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);background:var(--surface);margin-top:clamp(56px,7vw,104px)}
+.companion .inner{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,5vw,72px)}
+.companion-icon{width:clamp(88px,9vw,128px);height:auto;border-radius:22%;box-shadow:0 14px 36px rgba(45,43,43,0.18)}
+.companion h2{font-size:clamp(28px,3.6vw,52px);max-width:20ch;margin-top:12px}
+.companion p{color:var(--n700);font-size:clamp(15px,1.25vw,18px);font-weight:500;margin-top:14px;max-width:52ch}
+@media (max-width:900px){.companion .inner{grid-template-columns:1fr}.companion-icon{width:96px}}
+
 footer{border-top:2px solid var(--rule)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:32px}
 .foot p{font-size:13px;color:var(--n600);font-weight:500}
@@ -144,6 +152,7 @@ footer{border-top:2px solid var(--rule)}
     <nav class="navlinks">
       <a href="#lineups">Features</a>
       <a href="#everything" class="hide-sm">Everything</a>
+      <a href="/walkup/" class="hide-sm">Walkup Manager+</a>
       <a href="/privacy">Privacy</a>
       <a href="/support">Support</a>
     </nav>
@@ -156,7 +165,7 @@ footer{border-top:2px solid var(--rule)}
   <div class="hero-col">
     <span class="kick">Softball &amp; baseball · iPhone and iPad</span>
     <h1>Set your lineup in seconds.</h1>
-    <p class="lede">Build lineups inning by inning, track every game, manage your roster, and play walkup music — all from your iPhone or iPad.</p>
+    <p class="lede">Build lineups inning by inning or let the AI Lineup Assistant draft them, track every game, manage your roster, and play walkup music — all from your iPhone or iPad.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://apps.apple.com/us/app/lineup-manager/id6756772113">Download on the App Store</a>
       <a class="btn btn-secondary" href="#lineups">See how it works</a>
@@ -168,9 +177,9 @@ footer{border-top:2px solid var(--rule)}
 <div class="wrap">
   <dl class="specs">
     <div class="spec"><dt>Platforms</dt><dd>iPhone &amp; iPad</dd></div>
-    <div class="spec"><dt>Sync</dt><dd>iCloud</dd></div>
+    <div class="spec"><dt>Lineups</dt><dd>AI Lineup Assistant</dd></div>
     <div class="spec"><dt>Music</dt><dd>Apple Music</dd></div>
-    <div class="spec"><dt>Positions</dt><dd>9 or 10 fielders</dd></div>
+    <div class="spec"><dt>Players</dt><dd>Walkup Manager+</dd></div>
   </dl>
 </div>
 
@@ -198,7 +207,21 @@ footer{border-top:2px solid var(--rule)}
 
   <section class="row flip">
     <div class="row-text">
-      <span class="kick">02 / Games</span>
+      <span class="kick">02 / AI Lineup Assistant</span>
+      <h3>Your bench coach, built in.</h3>
+      <p>Pick who's playing, add any instructions, and the AI Lineup Assistant drafts positions for every inning and a batting order. You review it before anything changes, then edit it like any other lineup.</p>
+      <ul>
+        <li>Uses preferred positions and past games</li>
+        <li>Casual, balanced or competitive style of play</li>
+        <li>Runs on your device with Apple Intelligence</li>
+      </ul>
+    </div>
+    <div class="row-shot shot-phone"><img src="assets/shots/phone-ai.png" alt="Create Game screen with the AI Lineup Assistant switched on and instructions typed in"></div>
+  </section>
+
+  <section class="row">
+    <div class="row-text">
+      <span class="kick">03 / Games</span>
       <h3>Game tracking.</h3>
       <p>Create games with opponent, date, location, and score. View your full schedule organized by season.</p>
       <ul>
@@ -210,37 +233,52 @@ footer{border-top:2px solid var(--rule)}
     <div class="row-shot shot-tablet shot-pad"><img src="assets/shots/ipad-season.png" alt="Season schedule on iPad with scores and records"></div>
   </section>
 
-  <section class="row">
+  <section class="row flip">
     <div class="row-text">
-      <span class="kick">03 / Walkup music</span>
-      <h3>Walkup music.</h3>
-      <p>Set walkup songs for each player. Play them live during games with the built-in music player and Apple Music integration.</p>
+      <span class="kick">04 / Walkup music</span>
+      <h3>Cue their song at the plate.</h3>
+      <p>Give every player their own walkup songs from Apple Music, set exactly where each one starts and stops, and play them live with the built-in music player.</p>
       <ul>
-        <li>Multiple songs per player</li>
-        <li>Team-wide walkup tracks</li>
+        <li>Up to 15 songs per player and per team</li>
+        <li>Trim each song to the part you want</li>
         <li>Optional playlist sync</li>
       </ul>
     </div>
-    <div class="row-shot shot-phone"><img src="assets/shots/phone-walkup.png" alt="Player profile with walkup songs and preferred positions"></div>
+    <div class="row-shot shot-phone"><img src="assets/shots/phone-walkup.png" alt="Player profile with walkup songs and a Walkup Manager+ invite"></div>
+  </section>
+
+  <section class="row">
+    <div class="row-text">
+      <span class="kick">05 / Walkup Manager+</span>
+      <h3>Let players pick their own songs.</h3>
+      <p>Invite players to the free Walkup Manager+ app. They choose their walkup songs, set where each one starts, and keep their photo, number and positions up to date. Every change shows up in your lineup automatically.</p>
+      <ul>
+        <li>Invite with a link or a QR code</li>
+        <li>Changes sync both ways through iCloud</li>
+        <li>Parents can manage a profile for each kid</li>
+      </ul>
+      <p><a href="/walkup/">Learn about Walkup Manager+ &rarr;</a></p>
+    </div>
+    <div class="row-shot shot-phone"><img src="assets/shots/wm-songs.png" alt="Walkup Manager+ showing a player's walkup songs"></div>
   </section>
 
   <section class="row flip">
     <div class="row-text">
-      <span class="kick">04 / Roster</span>
-      <h3>Roster management.</h3>
-      <p>Player profiles with photos, numbers, nicknames, preferred positions, and contact info. Players can be shared across teams.</p>
+      <span class="kick">06 / Roster</span>
+      <h3>One roster for every team.</h3>
+      <p>Player profiles with photos, numbers, nicknames, preferred positions, and contact info. Add a player once and use them on any team, with a different number, nickname or songs on each one when you need it.</p>
       <ul>
         <li>Universal players across every team</li>
-        <li>Photos, numbers and nicknames</li>
+        <li>Per-team numbers, nicknames and songs</li>
         <li>Email and message straight from the list</li>
       </ul>
     </div>
-    <div class="row-shot shot-phone"><img src="assets/shots/phone-roster.png" alt="Team roster list with player photos and numbers"></div>
+    <div class="row-shot shot-phone"><img src="assets/shots/phone-roster.png" alt="Players list with photos, numbers and nicknames"></div>
   </section>
 
   <section class="row">
     <div class="row-text">
-      <span class="kick">05 / Opponents</span>
+      <span class="kick">07 / Opponents</span>
       <h3>Opponent scouting.</h3>
       <p>Track head-to-head records and history against every opponent. See your win/loss breakdown at a glance.</p>
       <ul>
@@ -254,7 +292,7 @@ footer{border-top:2px solid var(--rule)}
 
   <section class="row flip">
     <div class="row-text">
-      <span class="kick">06 / Your league's rules</span>
+      <span class="kick">08 / Your league's rules</span>
       <h3>Baseball &amp; softball ready.</h3>
       <p>Built for both baseball and softball with support for a customizable 10th fielder position, so your lineup fits your league's rules.</p>
       <ul>
@@ -270,22 +308,37 @@ footer{border-top:2px solid var(--rule)}
 
 <section class="wrap section-head" id="everything">
   <span class="kick">The full list</span>
-  <h2>Nine things it handles for you.</h2>
+  <h2>Twelve things it handles for you.</h2>
 </section>
 
 <div class="wrap">
   <div class="fgrid">
     <div class="fcell"><span class="num">01</span><h4>Inning-by-Inning Lineups</h4><p>Assign every player to a position for each inning. Drag and drop to rearrange your batting order on the fly.</p></div>
-    <div class="fcell"><span class="num">02</span><h4>Game Tracking</h4><p>Create games with opponent, date, location, and score. View your full schedule organized by season.</p></div>
-    <div class="fcell"><span class="num">03</span><h4>Roster Management</h4><p>Player profiles with photos, numbers, nicknames, preferred positions, and contact info. Players can be shared across teams.</p></div>
-    <div class="fcell"><span class="num">04</span><h4>Walkup Music</h4><p>Set walkup songs for each player. Play them live during games with the built-in music player and Apple Music integration.</p></div>
-    <div class="fcell"><span class="num">05</span><h4>Opponent Scouting</h4><p>Track head-to-head records and history against every opponent. See your win/loss breakdown at a glance.</p></div>
-    <div class="fcell"><span class="num">06</span><h4>Season &amp; Calendar Sync</h4><p>Organize games by season and sync your schedule to your device calendar. Never miss a game.</p></div>
-    <div class="fcell"><span class="num">07</span><h4>Multiple Teams</h4><p>Manage multiple teams from one app. Each team has its own roster, games, seasons, and settings.</p></div>
-    <div class="fcell"><span class="num">08</span><h4>iCloud Sync</h4><p>Your data syncs seamlessly across all your devices via iCloud. Your lineup is always up to date.</p></div>
-    <div class="fcell"><span class="num">09</span><h4>Baseball &amp; Softball Ready</h4><p>Built for both baseball and softball with support for a customizable 10th fielder position, so your lineup fits your league's rules.</p></div>
+    <div class="fcell"><span class="num">02</span><h4>AI Lineup Assistant</h4><p>Drafts positions for every inning and a batting order from the players you pick, their preferred positions, past games and your instructions.</p></div>
+    <div class="fcell"><span class="num">03</span><h4>Game Tracking</h4><p>Create games with opponent, date, location, and score. View your full schedule organized by season.</p></div>
+    <div class="fcell"><span class="num">04</span><h4>Roster Management</h4><p>Player profiles with photos, numbers, nicknames, preferred positions, and contact info. Players can be shared across teams.</p></div>
+    <div class="fcell"><span class="num">05</span><h4>Walkup Music</h4><p>Up to 15 walkup songs per player and per team, trimmed to the part you want and played live with Apple Music.</p></div>
+    <div class="fcell"><span class="num">06</span><h4>Walkup Manager+</h4><p>Players keep their own songs, photo, number and positions up to date in the free companion app, and it syncs to your team.</p></div>
+    <div class="fcell"><span class="num">07</span><h4>Opponent Scouting</h4><p>Track head-to-head records and history against every opponent. See your win/loss breakdown at a glance.</p></div>
+    <div class="fcell"><span class="num">08</span><h4>Season &amp; Calendar Sync</h4><p>Organize games by season and sync your schedule to your device calendar. Never miss a game.</p></div>
+    <div class="fcell"><span class="num">09</span><h4>Multiple Teams</h4><p>Manage multiple teams from one app. Each team has its own roster, games, seasons, coach, and settings.</p></div>
+    <div class="fcell"><span class="num">10</span><h4>Team Info</h4><p>Your record, games played and roster at the top of Settings, with the team's coach and a quick team switcher.</p></div>
+    <div class="fcell"><span class="num">11</span><h4>iCloud Sync</h4><p>Your data syncs seamlessly across all your devices via iCloud. Your lineup is always up to date.</p></div>
+    <div class="fcell"><span class="num">12</span><h4>Baseball &amp; Softball Ready</h4><p>Built for both baseball and softball with support for a customizable 10th fielder position, so your lineup fits your league's rules.</p></div>
   </div>
 </div>
+
+<section class="companion" id="walkup-manager">
+  <div class="wrap inner">
+    <img class="companion-icon" src="assets/icon/walkup-manager-icon.png" alt="Walkup Manager+ app icon">
+    <div>
+      <span class="kick">Free companion app</span>
+      <h2>Meet Walkup Manager+.</h2>
+      <p>Your players pick their own walkup songs and keep their profile up to date on their iPhone. You get every change in Lineup Manager+, ready for game day.</p>
+    </div>
+    <a class="btn btn-secondary" href="/walkup/">Learn more</a>
+  </div>
+</section>
 
 <section class="poster">
   <div class="wrap inner">
@@ -305,6 +358,7 @@ footer{border-top:2px solid var(--rule)}
   <div class="wrap foot">
     <p>&copy; 2026 Bob Morse. All rights reserved.</p>
     <div class="footlinks">
+      <a href="/walkup/">Walkup Manager+</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/support">Support</a>
       <a href="mailto:support@lineupmanager.plus">Contact</a>

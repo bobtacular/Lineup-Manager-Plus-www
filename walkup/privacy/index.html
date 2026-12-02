@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Walkup Manager+</title>
+<meta name="description" content="How Walkup Manager+ handles your information: no servers, no ads, no tracking. Your profile stays in iCloud between you and your coach.">
+<link rel="icon" type="image/png" href="/walkup/assets/icon/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#f3f2f2; --surface:#eae9e9; --ink:#201e1d; --accent:#d8332c;
+  --accent-600:#c42a24; --accent-700:#a11f1a;
+  --n600:#7d7979; --n700:#605d5d;
+  --rule:rgba(32,30,29,0.4);
+  --gutter:clamp(20px,4vw,64px);
+  --font:"Archivo",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{color:var(--accent-700);text-decoration:underline}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:rgba(216,51,44,0.3)}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-0.03em;text-wrap:pretty}
+
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gutter)}
+.kick{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-0.02em}
+.brand:hover{color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:22%;box-shadow:0 0 0 1px rgba(32,30,29,0.12)}
+.navlinks{display:flex;gap:clamp(16px,2.5vw,34px);align-items:center}
+.navlinks a{color:var(--n700);font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+
+.page-head{padding-block:clamp(48px,6vw,96px) clamp(28px,3vw,44px);border-bottom:2px solid var(--rule)}
+.page-head h1{font-size:clamp(38px,6vw,86px);margin-top:14px}
+.page-head .meta{font-size:14px;font-weight:600;color:var(--n600);margin-top:20px}
+
+.doc{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,72px);
+  padding-block:clamp(40px,5vw,80px)}
+.toc{position:sticky;top:92px;align-self:start;display:flex;flex-direction:column;border-top:2px solid var(--rule)}
+.toc a{font-size:13px;font-weight:600;color:var(--n700);padding:11px 0;border-bottom:2px solid rgba(32,30,29,0.16)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+
+.body{max-width:68ch}
+.body .lede{font-size:clamp(17px,1.5vw,21px);font-weight:500;color:var(--n700);padding-bottom:clamp(28px,3vw,44px)}
+.body section{border-top:2px solid var(--rule);padding-block:clamp(28px,3.2vw,48px)}
+.body h2{font-size:clamp(21px,2.2vw,30px);margin-bottom:16px}
+.body p{color:var(--n700);font-weight:500;margin-bottom:14px}
+.body p:last-child{margin-bottom:0}
+.body ul{list-style:none;margin-top:18px;display:flex;flex-direction:column}
+.body li{color:var(--n700);font-weight:500;font-size:15px;padding:12px 0 12px 22px;position:relative;
+  border-top:2px solid rgba(32,30,29,0.16)}
+.body li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--accent)}
+.body li strong{color:var(--ink);font-weight:800}
+
+footer{border-top:2px solid var(--rule)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:32px}
+.foot p{font-size:13px;color:var(--n600);font-weight:500}
+.footlinks{display:flex;gap:24px}
+.footlinks a{font-size:13px;font-weight:600;color:var(--n700)}
+.footlinks a:hover{color:var(--accent);text-decoration:none}
+
+@media (max-width:860px){
+  .doc{grid-template-columns:1fr}
+  .toc{position:static;display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/walkup/"><img src="/walkup/assets/icon/app-icon.png" alt="Walkup Manager+ icon">Walkup Manager+</a>
+    <nav class="navlinks">
+      <a href="/walkup/">Home</a>
+      <a href="/walkup/privacy/">Privacy</a>
+      <a href="/walkup/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <span class="kick">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: December 1, 2026</p>
+  </div>
+</div>
+
+<main class="wrap doc">
+  <nav class="toc">
+    <a href="#short">The Short Version</a>
+    <a href="#keeps">What the App Keeps</a>
+    <a href="#where">Where It&rsquo;s Kept</a>
+    <a href="#permissions">Permissions</a>
+    <a href="#children">Young Players</a>
+    <a href="#choices">Your Choices</a>
+    <a href="#changes">Changes to This Policy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="body">
+    <p class="lede">Walkup Manager+ (&ldquo;the App&rdquo;) is a free companion to Lineup Manager+, developed by Bob Morse. It lets players keep their own profile and walkup songs up to date for their coach. This policy explains how the App handles your information.</p>
+
+    <section id="short">
+      <h2>The Short Version</h2>
+      <p>We don&rsquo;t collect your information. Walkup Manager+ has no servers of its own, no ads, no analytics and no tracking. What you enter is kept in your coach&rsquo;s iCloud and on your iPhone, and is shared only between you and your coach.</p>
+    </section>
+
+    <section id="keeps">
+      <h2>What the App Keeps</h2>
+      <ul>
+        <li><strong>Your profile:</strong> first and last name, nickname, player number, email, phone number, gender, throwing hand, batting side, preferred positions, notes and photo.</li>
+        <li><strong>Your walkup songs:</strong> the Apple Music songs you pick, and where each one starts and stops.</li>
+        <li><strong>What your coach shares with you:</strong> your team names and icons, your coach&rsquo;s name and contact details, and your games (dates, opponents, scores and field locations).</li>
+      </ul>
+    </section>
+
+    <section id="where">
+      <h2>Where It&rsquo;s Kept and Who Can See It</h2>
+      <p>When you join a team, your profile is stored in your coach&rsquo;s iCloud account and shared with you through Apple&rsquo;s iCloud sharing. Only you and your coach can see or change it.</p>
+      <p>A profile you make before joining a team stays on your iPhone until you connect to a coach.</p>
+      <p>The developer can&rsquo;t see any of it. Apple stores it under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple&rsquo;s Privacy Policy</a>.</p>
+    </section>
+
+    <section id="permissions">
+      <h2>Permissions the App Asks For</h2>
+      <ul>
+        <li><strong>Apple Music:</strong> to search for songs and play them. Walkup Manager+ doesn&rsquo;t read your listening history or library.</li>
+        <li><strong>Camera:</strong> to scan your coach&rsquo;s invite code and take your profile photo.</li>
+        <li><strong>Photos:</strong> to choose a profile photo. Only the photo you pick is used.</li>
+      </ul>
+      <p>Game locations are shown with Apple Maps. Walkup Manager+ doesn&rsquo;t use your location.</p>
+    </section>
+
+    <section id="children">
+      <h2>Young Players</h2>
+      <p>Many players are under 13. Because Walkup Manager+ sends nothing to the developer, we don&rsquo;t collect personal information from children. A parent or guardian can keep their child&rsquo;s profile in the App, review it, change it, or remove it as described below.</p>
+    </section>
+
+    <section id="choices">
+      <h2>Your Choices</h2>
+      <ul>
+        <li><strong>Change your profile</strong> at any time in the App. Your coach sees the change.</li>
+        <li><strong>Leave a team</strong> in Settings to stop sharing your profile with that coach. Your coach keeps the profile as it was; ask them to delete it in Lineup Manager+ if you want it gone.</li>
+        <li><strong>Delete a profile</strong> at the bottom of Settings. This takes the player off every team on that iPhone and removes the profile from it. Coaches keep their copy in Lineup Manager+.</li>
+        <li><strong>Deleting the App</strong> removes everything it keeps on your iPhone.</li>
+      </ul>
+      <p>Walkup Manager+ never sells or shares your information with anyone else.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes to This Policy</h2>
+      <p>If this policy changes, we&rsquo;ll update this page and the date at the top.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions? Email <a href="mailto:support@lineupmanager.plus">support@lineupmanager.plus</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 Bob Morse. All rights reserved.</p>
+    <div class="footlinks">
+      <a href="/">Lineup Manager+</a>
+      <a href="/walkup/privacy/">Privacy Policy</a>
+      <a href="/walkup/support/">Support</a>
+      <a href="mailto:support@lineupmanager.plus">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
