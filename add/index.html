@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add a Player | Lineup Manager+</title>
+<meta name="description" content="A player asked to join your team. Open this link in Lineup Manager+ on your iPhone or iPad.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/icon/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#f3f2f2; --ink:#201e1d; --accent:#ec3013;
+  --accent-600:#dd2b0f; --accent-700:#ae1800;
+  --n600:#7d7979; --n700:#605d5d;
+  --rule:rgba(32,30,29,0.4);
+  --gutter:clamp(20px,4vw,64px);
+  --font:"Archivo",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-700);text-decoration:underline}
+h1{font-weight:800;line-height:1.08;letter-spacing:-0.03em;text-wrap:pretty}
+.wrap{max-width:720px;margin:0 auto;padding-inline:var(--gutter);width:100%}
+header{border-bottom:2px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:12px;height:68px;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-0.02em}
+.brand:hover{color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px}
+main{flex:1;padding-block:clamp(48px,8vw,110px)}
+.kick{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,6vw,64px);margin-top:14px}
+.sub{font-size:clamp(17px,1.5vw,20px);font-weight:500;color:var(--n700);margin-top:20px;max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;font-family:var(--font);font-weight:800;font-size:15px;line-height:1.2;
+  padding:14px 20px;border:2px solid transparent;background:var(--accent);color:var(--bg);white-space:nowrap}
+.btn:hover{background:var(--accent-600);color:var(--bg);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--n600);font-weight:500;margin-top:28px;max-width:52ch}
+.hidden{display:none}
+footer{border-top:2px solid var(--rule)}
+footer p{font-size:13px;color:var(--n600);font-weight:500;padding-block:28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="brand" href="/"><img src="/assets/icon/app-icon.png" alt="">Lineup Manager+</a></div>
+</header>
+<main>
+  <div class="wrap">
+    <div id="request">
+      <p class="kick">Walkup Manager+</p>
+      <h1>A player wants to join your team</h1>
+      <p class="sub">Open this request in Lineup Manager+ to add them as a new player or connect them to one already on your roster.</p>
+      <div class="actions">
+        <a class="btn" id="open" href="#">Open in Lineup Manager+</a>
+        <a class="btn ghost" href="https://apps.apple.com/us/app/lineup-manager/id6756772113">Get Lineup Manager+</a>
+      </div>
+      <p class="note">Open this link on the iPhone or iPad where you use Lineup Manager+. Each request can be opened once.</p>
+    </div>
+    <div id="broken" class="hidden">
+      <p class="kick">Lineup Manager+</p>
+      <h1>This link is incomplete</h1>
+      <p class="sub">Part of the request is missing. Ask the player to send it again from Walkup Manager+.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><p>&copy; Lineup Manager+</p></div>
+</footer>
+<script>
+(function () {
+  var hash = location.hash.replace(/^#/, "");
+  if (!/^[A-Za-z0-9_-]{16,}$/.test(hash)) {
+    document.getElementById("request").classList.add("hidden");
+    document.getElementById("broken").classList.remove("hidden");
+    return;
+  }
+  var appLink = "lineup-manager-plus://add#" + hash;
+  document.getElementById("open").href = appLink;
+  // On an iPhone or iPad, go straight to the app (iPadOS reports itself as a Mac with touch).
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isIOS) { location.href = appLink; }
+})();
+</script>
+</body>
+</html>
